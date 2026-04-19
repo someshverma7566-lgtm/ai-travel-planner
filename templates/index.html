@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Travel Planner</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="overlay">
+    <div class="container">
+        <h1>🌍 Smart AI Travel Planner</h1>
+        <p>Enter a city OR route (e.g. Goa OR Bhopal to Delhi)</p>
+
+        <form method="POST">
+            <input type="text" name="city" placeholder="Enter city or route..." required>
+            <button type="submit">Generate</button>
+            <button type="button" onclick="clearText()">Clear</button>
+        </form>
+
+        <div id="loader" class="loader" style="display:none;"></div>
+
+        {% if result %}
+        <div class="output" id="outputBox">
+            <h3>✨ Result</h3>
+            <div id="resultText">{{ result }}</div>
+            <button onclick="copyText()">📋 Copy</button>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+function copyText() {
+    let text = document.getElementById("resultText").innerText;
+    navigator.clipboard.writeText(text);
+    alert("Copied!");
+}
+
+function clearText() {
+    document.querySelector("input").value = "";
+
+    let output = document.getElementById("outputBox");
+    if (output) {
+        output.remove();  // ✅ पूरी output हट जाएगी
+    }
+}
+
+document.querySelector("form").addEventListener("submit", function() {
+    document.getElementById("loader").style.display = "block";
+});
+</script>
+
+</body>
+</html>

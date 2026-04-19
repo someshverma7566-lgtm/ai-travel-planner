@@ -1,0 +1,80 @@
+body {
+    margin: 0;
+    font-family: Arial;
+    background: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e") no-repeat center center/cover;
+}
+
+.overlay {
+    background: rgba(0,0,0,0.6);
+    height: 100vh;
+}
+
+.container {
+    text-align: center;
+    padding-top: 80px;
+    color: white;
+}
+
+h1 {
+    font-size: 42px;
+}
+
+p {
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 12px;
+    width: 320px;
+    border-radius: 10px;
+    border: none;
+}
+
+button {
+    padding: 12px;
+    margin: 5px;
+    border: none;
+    border-radius: 8px;
+    background: #ff7e5f;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff512f;
+}
+
+.output {
+    margin-top: 20px;
+    background: rgba(255,255,255,0.95);
+    color: black;
+    padding: 20px;
+    border-radius: 15px;
+    width: 60%;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+
+    /* ✅ overflow fix */
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+#resultText {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.loader {
+    border: 6px solid #f3f3f3;
+    border-top: 6px solid #ff7e5f;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    margin: 20px auto;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
